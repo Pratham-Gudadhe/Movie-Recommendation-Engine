@@ -1,0 +1,3 @@
+frontend/streamlit run app.py
+
+backend/uvicorn app:app --reload --port 8000
