@@ -6,12 +6,19 @@ from sklearn.preprocessing import MinMaxScaler
 
 app = FastAPI(title="Movie Recommendation Engine using NLP and Collaborative Filtering")
 
+MODEL_PATH = "../model/ncf.keras"
+EMBED_PATH = "../model/embeddings.npy"
+USER_MAP_PATH = "../model/mappings/user_map.joblib"
+MOVIE_MAP_PATH = "../model/mappings/movie_map.joblib"
+MOVIE_TITLE = "../model/mappings/movie_idx_to_title_map.joblib"
+MOVIE_META_PATH = "../MovieLens Dataset/movies.csv"
+
 # load artifacts
-ncf = tf.keras.models.load_model("ncf.keras")
-embeddings_norm = np.load("embeddings.npy")
-user_id_map = joblib.load("user_map.joblib")
-movie_id_map = joblib.load("movie_map.joblib")
-movie_titles = joblib.load("movie_idx_to_title.joblib")
+ncf = tf.keras.models.load_model(MODEL_PATH)
+embeddings_norm = np.load(EMBED_PATH)
+user_id_map = joblib.load(USER_MAP_PATH)
+movie_id_map = joblib.load(MOVIE_MAP_PATH)
+movie_titles = joblib.load(MOVIE_TITLE)
 # reconstruct inverse map
 inv_movie_map = {v:k for k,v in movie_id_map.items()}
 
